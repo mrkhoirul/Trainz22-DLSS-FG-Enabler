@@ -1,0 +1,8 @@
+/dist/
+__pycache__/
+*.dll
+*.exe
+*.zip
+*.log
+*.bak
+stage.txt

@@ -1,0 +1,47 @@
+Trainz 22 DLSS & Frame Generation Enabler
+Community Edition @VERSION@  |  Windows x64  |  Platinum Steam build 143832
+Credits to Khoirul Azkiya (mrkhoirul)
+MFG Unlocker - Michael Robles (dashdogy)
+
+Mod komunitas tidak resmi. Bukan produk N3V atau NVIDIA. Tutup Trainz
+dan launcher sebelum memasang atau mengubah mod. Gunakan DirectX 11.
+Paket menargetkan Steam build 143832. Versi game diperkirakan dari
+timestamp EXE. Periksa nomor build di launcher terlebih dahulu.
+
+Install
+Pilih folder berisi TRS22.exe jika Steam tidak terdeteksi. Install
+menambahkan WINMM.dll, TRS22Owner.dll, penanda TRS22-Community-1.txt,
+MFG-Unlocker dan RTXMFG-Streamline di folder game. TRS22.exe tidak
+diubah. Installer menggunakan Python x64 3.10+ atau mengunduh Python
+privat ke %LOCALAPPDATA%\TRS22Combo. Tidak perlu menonaktifkan proteksi
+Windows. Installer dan DLL pendamping belum ditandatangani.
+
+Repair
+Pasang ulang MFG 1.8.2 dan komponen Enabler, termasuk komponen yang
+hilang jika identitas mod masih bisa diverifikasi. Pengaturan dan log
+yang dikenali tetap disimpan. Jika hash DLL berbeda atau ada file
+tambahan yang tidak dikenal, operasi dihentikan. Jangan hapus file
+yang belum diketahui asalnya. Repair tidak menaikkan versi MFG.
+
+Remove
+Konfirmasi sekali untuk melepas Enabler dari folder yang ditampilkan.
+Backup otomatis dibuat sebelum Repair dan Remove dalam folder game
+TRS22-Combo-Backups. Backup berisi file mod dan konfigurasi yang dikelola.
+Simpan backup secara pribadi. Penghapusan mod tidak menghapus backup
+atau Python. Untuk menggunakan kembali konfigurasi lama, Install kembali,
+tutup game dan launcher, lalu salin file pengaturan .ini dan .json
+milikmu dari backup yang sesuai di files\MFG-Unlocker.
+Cadangan .bak lama di folder utama tetap ada.
+
+Penggunaan
+Mulai windowed, tekan Backspace, cek FG state On dan Applied 2x.
+Jika driver sedang mengambil komponen, tunggu hingga selesai.
+Coba Alt+Enter saat game sudah merespons normal. DLSS Super Resolution
+awal mati. Untuk DLAA, aktifkan DLSS dan pilih DLAA jika tersedia.
+Tidak ada jaminan kompatibilitas pada GPU atau build lain.
+Konfigurasi uji sebelumnya adalah RTX 4060, driver 621.47, 1080p.
+Internet dibutuhkan untuk Install dan Repair serta penyiapan Python.
+
+Sumber
+https://github.com/dashdogy/MFG-Unlocker/releases/tag/v1.8.2
+https://www.python.org/downloads/release/python-3144/

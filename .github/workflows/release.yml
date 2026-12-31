@@ -1,0 +1,63 @@
+name: Installer
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compile, extract and test the installer
+        env:
+          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+        run: |
+          docker run --rm -e RELEASE_TAG -v "$PWD:/src" -w /src debian:13-slim bash -ec '
+            apt-get update
+            apt-get install -y --no-install-recommends ca-certificates curl gcc-mingw-w64-x86-64-posix mingw-w64-x86-64-dev nsis python3 7zip
+            bash build.sh
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Trainz22-Windows-x64
+          path: |
+            dist/*.exe
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: build
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Trainz22-Windows-x64
+          path: dist
+      - name: Verify and publish GitHub Release
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS.txt
+          exe="Trainz22-DLSS-FG-Enabler-$TAG.exe"
+          test -s "$exe"
+          gh release create "$TAG" "$exe" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "Trainz 22 DLSS & Frame Generation Enabler $TAG" \
+            --notes "Unofficial Windows x64 installer for Trainz 22 Platinum Steam build 143832. Close Trainz and its launcher first. Install and Repair download MFG Unlocker 1.8.2. Unsigned community build. Credits to Khoirul Azkiya (mrkhoirul)." --generate-notes

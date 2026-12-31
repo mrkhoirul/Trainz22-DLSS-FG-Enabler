@@ -1,0 +1,34 @@
+PowerShell | Jalankan per blok dari folder yang berisi VERSION.
+Gunakan folder baru, di luar clone MFG-Unlocker. Berhenti jika ada error.
+Git dan gh harus sudah terpasang. Bila belum login, jalankan gh auth login dan gh auth setup-git.
+
+1. Cek akun, folder, dan identitas
+
+$u = gh api user | ConvertFrom-Json
+if ($u.login -ne 'mrkhoirul') { throw 'Login sebagai mrkhoirul dahulu' }
+if (!(Test-Path .github/workflows/release.yml) -or !(Test-Path VERSION) -or (Test-Path .git)) { throw 'Gunakan folder hasil ekstraksi baru' }
+git init -b main
+git config user.name "Khoirul Azkiya"
+git config user.email "$($u.id)+$($u.login)@users.noreply.github.com"
+git add -- .github .gitignore .gitattributes installer tests build.sh VERSION LICENSE LICENSE-MFG NOTICE.md README.md PUBLISH.txt
+git diff --cached --stat
+
+2. Cek daftar file. Perintah ini membuat repository PUBLIK baru dan mengunggah source.
+
+git commit -m "Release source for Trainz 22 DLSS and Frame Generation Enabler v1.0.0"
+if ($LASTEXITCODE -eq 0) { gh repo create mrkhoirul/Trainz22-DLSS-FG-Enabler --public --source=. --remote=origin --push --description "Unofficial DLSS and Frame Generation installer for Trainz 22 Platinum Steam build 143832" }
+
+3. Cek build. Tunggu sampai hijau. Unduh artefak di Actions dan uji di Windows sebelum publikasi.
+
+gh repo view --web
+gh run list --workflow release.yml --limit 3
+gh run watch
+
+4. Publikasikan versi 1.0.0 setelah pengujian berhasil. Hanya jalankan sekali.
+
+git tag -a v1.0.0 -m "Trainz 22 DLSS & Frame Generation Enabler v1.0.0"
+if ($LASTEXITCODE -eq 0) { git push origin refs/tags/v1.0.0 }
+
+5. Setelah workflow tag selesai
+
+gh release view v1.0.0 --web
